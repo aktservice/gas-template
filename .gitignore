@@ -34,3 +34,6 @@ frontend/temp.config.js
 
 # boilerplate build outputs
 boilerplate/*/dist/
+
+# 本番リリース用の設定（見本は .env.sample）
+.env

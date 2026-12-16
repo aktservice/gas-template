@@ -3,3 +3,4 @@ dist
 package-lock.json
 .clasp.json
 appsscript.json
+.clasp.prod.json
