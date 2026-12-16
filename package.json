@@ -9,10 +9,13 @@
     "build": "node scripts/build.js",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.frontend.json",
-    "format": "prettier --write \"src/**/*.{ts,vue,html}\" \"boilerplate/**/*.{ts,vue,html}\" \"test/**/*.ts\" \"scripts/**/*.js\""
+    "format": "prettier --write \"src/**/*.{ts,vue,html}\" \"boilerplate/**/*.{ts,vue,html}\" \"test/**/*.ts\" \"scripts/**/*.js\"",
+    "push": "npm run build && clasp push",
+    "release": "node scripts/release.js",
+    "format:check": "prettier --check \"src/**/*.{ts,vue,html}\" \"boilerplate/**/*.{ts,vue,html}\" \"test/**/*.ts\" \"scripts/**/*.js\""
   },
   "devDependencies": {
-    "@google/clasp": "^2.4.2",
+    "@google/clasp": "^3.4.1",
     "@tailwindcss/vite": "^4.1.8",
     "@types/google-apps-script": "^1.0.99",
     "@types/jest": "^29.5.14",

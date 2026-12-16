@@ -1,0 +1,30 @@
+name: Auto merge
+
+# develop 向けの作業ブランチ（feature- / fix- / docs- / chore-）の PR に auto-merge を設定する。
+# 実際のマージは、develop の branch protection で必須にしたチェック（CI の verify）が通った後に GitHub が行う。
+# 事前に Repo 設定で "Allow auto-merge" を有効にし、develop に branch protection を設定しておくこと。
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+    branches: [develop]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  enable-auto-merge:
+    if: >-
+      github.event.pull_request.draft == false &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (startsWith(github.head_ref, 'feature-') ||
+       startsWith(github.head_ref, 'fix-') ||
+       startsWith(github.head_ref, 'docs-') ||
+       startsWith(github.head_ref, 'chore-'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enable auto-merge (squash)
+        run: gh pr merge --auto --squash "$PR_URL"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
